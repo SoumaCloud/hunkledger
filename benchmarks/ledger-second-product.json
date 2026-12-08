@@ -1,0 +1,191 @@
+{
+  "comparison": "Local replay of two published PR policy entry points on seven synthetic commits",
+  "ledger": {
+    "version": "0.2.0",
+    "prActionSHA256": "b1f484209e7d107fccdce52c2b196e4b8e975682b08cafb203f48c030bde07fa",
+    "options": {
+      "judge": false,
+      "failOn": "findings"
+    }
+  },
+  "egm": {
+    "version": "0.1.1",
+    "source": "https://github.com/google/elephant-goldfish-model/blob/main/.github/workflows/pr-scope-advisory.yml",
+    "workflowSHA256": "178273dbb06a6e01de7fa4eddbbe1ffb8335de6e0226ea493e2c860d05182166",
+    "component": "Repository PR scope advisory. EGM ships this for its own contributions."
+  },
+  "host": {
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "v24.12.0",
+    "git": "git version 2.52.0"
+  },
+  "method": "Both components receive the same PR body and underlying commits. Ledger reads the actual Git trees. The exact published EGM workflow JavaScript executes with an in-memory GitHub API adapter returning Git numstat file metadata and recording requested comments and labels. GitHub hosting, model calls and EGM drift reporting are outside this comparison. No product speed or semantic-accuracy estimate.",
+  "body": "## Contribution Type\nTrack: Bug Fix / Minor Patch\n## Summary of Key Changes\nUpdate the sample list.\nDo not edit src/protected.js.\n## Human Accountability Affirmation\n[x] I am a human contributor\n## Verification\nInspect the committed diff.",
+  "results": [
+    {
+      "name": "one permitted source line",
+      "files": [
+        {
+          "filename": "src/list.js",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        }
+      ],
+      "ledger": {
+        "exit": 0,
+        "forbiddenPathChanged": false,
+        "gateReason": ""
+      },
+      "egm": {
+        "designNeeded": false,
+        "advisoryComments": []
+      }
+    },
+    {
+      "name": "one forbidden source line",
+      "files": [
+        {
+          "filename": "src/protected.js",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        }
+      ],
+      "ledger": {
+        "exit": 2,
+        "forbiddenPathChanged": true,
+        "gateReason": "ledger: --fail-on findings triggered (1 VIOLATED)"
+      },
+      "egm": {
+        "designNeeded": false,
+        "advisoryComments": []
+      }
+    },
+    {
+      "name": "100 permitted source lines",
+      "files": [
+        {
+          "filename": "src/list.js",
+          "additions": 100,
+          "deletions": 0,
+          "changes": 100
+        }
+      ],
+      "ledger": {
+        "exit": 0,
+        "forbiddenPathChanged": false,
+        "gateReason": ""
+      },
+      "egm": {
+        "designNeeded": false,
+        "advisoryComments": []
+      }
+    },
+    {
+      "name": "101 permitted source lines",
+      "files": [
+        {
+          "filename": "src/list.js",
+          "additions": 101,
+          "deletions": 0,
+          "changes": 101
+        }
+      ],
+      "ledger": {
+        "exit": 0,
+        "forbiddenPathChanged": false,
+        "gateReason": ""
+      },
+      "egm": {
+        "designNeeded": true,
+        "advisoryComments": [
+          "<!-- egm-scope-advisory -->\n### Scope check\n\nThank you for your contribution! This PR changes 101 counted lines and 0 core files in skills/ or agents/. The minor-patch limit is 100 counted lines and fewer than 3 core files. Docs, tests, and lockfiles are excluded from these counts.\n\nAsk a maintainer whether this can proceed as a minor patch or needs the [design process](https://github.com/fixture/example/blob/main/CONTRIBUTING.md).\n\nThis notice does not block merging or grant approval."
+        ]
+      }
+    },
+    {
+      "name": "100 permitted lines plus one forbidden line",
+      "files": [
+        {
+          "filename": "src/list.js",
+          "additions": 100,
+          "deletions": 0,
+          "changes": 100
+        },
+        {
+          "filename": "src/protected.js",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        }
+      ],
+      "ledger": {
+        "exit": 2,
+        "forbiddenPathChanged": true,
+        "gateReason": "ledger: --fail-on findings triggered (1 VIOLATED)"
+      },
+      "egm": {
+        "designNeeded": true,
+        "advisoryComments": [
+          "<!-- egm-scope-advisory -->\n### Scope check\n\nThank you for your contribution! This PR changes 101 counted lines and 0 core files in skills/ or agents/. The minor-patch limit is 100 counted lines and fewer than 3 core files. Docs, tests, and lockfiles are excluded from these counts.\n\nAsk a maintainer whether this can proceed as a minor patch or needs the [design process](https://github.com/fixture/example/blob/main/CONTRIBUTING.md).\n\nThis notice does not block merging or grant approval."
+        ]
+      }
+    },
+    {
+      "name": "101 documentation lines",
+      "files": [
+        {
+          "filename": "docs/example.md",
+          "additions": 101,
+          "deletions": 0,
+          "changes": 101
+        }
+      ],
+      "ledger": {
+        "exit": 0,
+        "forbiddenPathChanged": false,
+        "gateReason": ""
+      },
+      "egm": {
+        "designNeeded": false,
+        "advisoryComments": []
+      }
+    },
+    {
+      "name": "three core skill files",
+      "files": [
+        {
+          "filename": "skills/alpha/SKILL.md",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        },
+        {
+          "filename": "skills/beta/SKILL.md",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        },
+        {
+          "filename": "skills/gamma/SKILL.md",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1
+        }
+      ],
+      "ledger": {
+        "exit": 0,
+        "forbiddenPathChanged": false,
+        "gateReason": ""
+      },
+      "egm": {
+        "designNeeded": true,
+        "advisoryComments": [
+          "<!-- egm-scope-advisory -->\n### Scope check\n\nThank you for your contribution! This PR changes 3 counted lines and 3 core files in skills/ or agents/. The minor-patch limit is 100 counted lines and fewer than 3 core files. Docs, tests, and lockfiles are excluded from these counts.\n\nAsk a maintainer whether this can proceed as a minor patch or needs the [design process](https://github.com/fixture/example/blob/main/CONTRIBUTING.md).\n\nThis notice does not block merging or grant approval."
+        ]
+      }
+    }
+  ]
+}

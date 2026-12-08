@@ -1,0 +1,5 @@
+.DS_Store
+.ledger/
+node_modules/
+native/target/
+__pycache__/

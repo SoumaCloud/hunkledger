@@ -1,0 +1,12 @@
+name: Ledger PR audit
+description: Compare pull-request hunks with the PR description and root standing rules.
+inputs:
+  judge:
+    description: Use a configured model CLI on the runner to judge scope.
+    default: 'false'
+  fail-on:
+    description: 'Exit policy. Use none, findings, or incomplete.'
+    default: 'none'
+runs:
+  using: node24
+  main: bin/pr.mjs

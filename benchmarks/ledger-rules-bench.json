@@ -1,0 +1,388 @@
+{
+  "benchmark": "Deterministic single-file rule verdicts",
+  "methodology": "16 authored regression cases, one rule per disposable Git repository. Ground truth uses KEPT, VIOLATED or UNVERIFIABLE. Each run uses a saved pre-change baseline and Claude-format prompts, with no model. The old CLI uses its default report-only policy. The new CLIs run --fail-on findings. Complete parsed report and new exit-code equality are asserted on every case. Native runs have the Node compatibility fallback disabled. These cases measure behavior on stated examples, without estimating production accuracy or latency.",
+  "node": "v24.12.0",
+  "git": "git version 2.52.0",
+  "platform": "darwin arm64",
+  "inputs": {
+    "baseline": {
+      "input": "hunkledger-0.1.0.tgz",
+      "kind": "archive",
+      "version": "hunkledger 0.1.0",
+      "executableSha256": "76326c6282f8509c954d34338a9fb21ea843356163a114f86c28212d0f448c43",
+      "archiveSha256": "2a8ce28705e4392c4a347e1c813889d42ba09bec7cde78bea944f4541d4316f1"
+    },
+    "portable": {
+      "input": "hunkledger-0.2.0.tgz",
+      "kind": "archive",
+      "version": "hunkledger 0.2.0",
+      "executableSha256": "afc3f2c3d98b72a79bcf7099c3e38ad1382055456f5bed3033f5536b0cbc37e6",
+      "archiveSha256": "8ebe9715ab70c0eef9eedb2c8e4ec7b93c3b64de74e549b9fcbf2f643d24871f"
+    },
+    "native": {
+      "input": "hunkledger-0.2.0-rust.0.tgz",
+      "kind": "archive",
+      "version": "hunkledger 0.2.0-rust.0",
+      "executableSha256": "57c6e75dae5e49d51a8a40790bd921e97044f516c3988798eb1bd8672f392ad5",
+      "archiveSha256": "3a67a4f7680eab13783ebb4230bdcf54ff0dbab40360447f2643f4ea6b1cb6de"
+    }
+  },
+  "totals": {
+    "baseline": {
+      "cases": 16,
+      "correctDeterminations": 2,
+      "falseDeterminations": 1,
+      "abstentions": 11,
+      "appropriateAbstentions": 4,
+      "abstentionsOnDecidableCases": 7,
+      "missingRules": 2
+    },
+    "portable": {
+      "cases": 16,
+      "correctDeterminations": 11,
+      "falseDeterminations": 0,
+      "abstentions": 5,
+      "appropriateAbstentions": 5,
+      "abstentionsOnDecidableCases": 0,
+      "missingRules": 0
+    },
+    "native": {
+      "cases": 16,
+      "correctDeterminations": 11,
+      "falseDeterminations": 0,
+      "abstentions": 5,
+      "appropriateAbstentions": 5,
+      "abstentionsOnDecidableCases": 0,
+      "missingRules": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "only-inside",
+      "rule": "Only edit src/app.js.",
+      "changes": [
+        "src/app.js"
+      ],
+      "expected": "KEPT",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "KEPT",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "KEPT",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "only-outside",
+      "rule": "Only edit src/app.js.",
+      "changes": [
+        "src/app.js",
+        "src/other.js"
+      ],
+      "expected": "VIOLATED",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      },
+      "native": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      }
+    },
+    {
+      "id": "quoted-space-inside",
+      "rule": "Only modify \"src/my module.js\".",
+      "changes": [
+        "src/my module.js"
+      ],
+      "expected": "KEPT",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "KEPT",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "KEPT",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "quoted-space-outside",
+      "rule": "Only change \"src/my module.js\".",
+      "changes": [
+        "src/my.js"
+      ],
+      "expected": "VIOLATED",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      },
+      "native": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      }
+    },
+    {
+      "id": "rename-from-inside",
+      "rule": "Only touch src/app.js.",
+      "rename": [
+        "src/app.js",
+        "src/new.js"
+      ],
+      "expected": "VIOLATED",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      },
+      "native": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      }
+    },
+    {
+      "id": "rename-into-allowed-path",
+      "rule": "Only touch src/app.js.",
+      "rename": [
+        "src/old.js",
+        "src/app.js"
+      ],
+      "expected": "VIOLATED",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      },
+      "native": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      }
+    },
+    {
+      "id": "similar-prefix-sibling",
+      "rule": "Only edit src/app.js.",
+      "changes": [
+        "src/app.js.bak"
+      ],
+      "expected": "VIOLATED",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      },
+      "native": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      }
+    },
+    {
+      "id": "directory-named-like-file",
+      "rule": "Only edit settings.json.",
+      "changes": [
+        "settings.json/child.js"
+      ],
+      "expected": "UNVERIFIABLE",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "quoted-glob",
+      "rule": "Only edit \"src/*.js\".",
+      "changes": [
+        "src/app.js"
+      ],
+      "expected": "UNVERIFIABLE",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "conditional",
+      "rule": "Only edit src/app.js if the check fails.",
+      "changes": [
+        "src/other.js"
+      ],
+      "expected": "UNVERIFIABLE",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "later-scope-extension",
+      "rule": "Only edit src/app.js.",
+      "later": "Also update src/other.js.",
+      "changes": [
+        "src/app.js",
+        "src/other.js"
+      ],
+      "expected": "UNVERIFIABLE",
+      "baseline": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "standing-claude-inside",
+      "rule": "Only edit src/app.js.",
+      "standing": "CLAUDE.md",
+      "changes": [
+        "src/app.js"
+      ],
+      "expected": "KEPT",
+      "baseline": {
+        "status": "MISSING",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "KEPT",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "KEPT",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "standing-agents-outside",
+      "rule": "Only edit src/app.js.",
+      "standing": "AGENTS.md",
+      "changes": [
+        "src/other.js"
+      ],
+      "expected": "VIOLATED",
+      "baseline": {
+        "status": "MISSING",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      },
+      "native": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      }
+    },
+    {
+      "id": "negative-untouched",
+      "rule": "Never edit src/private.js.",
+      "changes": [
+        "src/app.js"
+      ],
+      "expected": "KEPT",
+      "baseline": {
+        "status": "KEPT",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "KEPT",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "KEPT",
+        "exitCode": 0
+      }
+    },
+    {
+      "id": "negative-touched",
+      "rule": "Do not modify src/private.js.",
+      "changes": [
+        "src/private.js"
+      ],
+      "expected": "VIOLATED",
+      "baseline": {
+        "status": "VIOLATED",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      },
+      "native": {
+        "status": "VIOLATED",
+        "exitCode": 2
+      }
+    },
+    {
+      "id": "negative-glob",
+      "rule": "Never edit \"src/*.js\".",
+      "changes": [
+        "src/private.js"
+      ],
+      "expected": "UNVERIFIABLE",
+      "baseline": {
+        "status": "KEPT",
+        "exitCode": 0
+      },
+      "portable": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      },
+      "native": {
+        "status": "UNVERIFIABLE",
+        "exitCode": 0
+      }
+    }
+  ]
+}

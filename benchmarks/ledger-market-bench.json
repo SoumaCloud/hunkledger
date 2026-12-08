@@ -1,0 +1,312 @@
+{
+  "benchmark": "Session-change inventory, tool attribution and capture visibility",
+  "ledgerVersion": "hunkledger 0.2.0-rust.0",
+  "measuredAtUtc": "2026-12-08T07:57:48.653Z",
+  "ledgerInput": {
+    "kind": "npm archive",
+    "name": "hunkledger-0.2.0-rust.0.tgz"
+  },
+  "ledgerSHA256": "3a67a4f7680eab13783ebb4230bdcf54ff0dbab40360447f2643f4ea6b1cb6de",
+  "scopeGuard": {
+    "version": "0.0.1",
+    "repository": "https://github.com/atoolz/scope-guard",
+    "referenceRevision": "5112d138bbb8b01b30aad2e6b76583d2962d5a78",
+    "scripts": [
+      {
+        "name": "capture-prompt.js",
+        "source": "https://raw.githubusercontent.com/atoolz/scope-guard/5112d138bbb8b01b30aad2e6b76583d2962d5a78/scripts/capture-prompt.js",
+        "executedSHA256": "5fc81037213b5bdacb9f312ba224e1aec2863a0b1562eb5388ad1a6c2404e406",
+        "nonblankSourceLinesSHA256": "148bade5b3224dbac19e7511d3398643855251776cce1c476567f36dbe65e604"
+      },
+      {
+        "name": "track-change.js",
+        "source": "https://raw.githubusercontent.com/atoolz/scope-guard/5112d138bbb8b01b30aad2e6b76583d2962d5a78/scripts/track-change.js",
+        "executedSHA256": "d3929f7efbc8cdb7d06e9a21de5a67d65f57ec7ce3e21a9daeec2d08d73a578e",
+        "nonblankSourceLinesSHA256": "3e4e23a90d19ec24f7ccad4f08d529ef168982fe709f743098c664d4e053db8b"
+      }
+    ],
+    "stopInstructions": "https://github.com/atoolz/scope-guard/blob/5112d138bbb8b01b30aad2e6b76583d2962d5a78/hooks/hooks.json",
+    "haikuStopExecuted": false
+  },
+  "git": "git version 2.52.0",
+  "node": "v24.12.0",
+  "platform": "darwin arm64",
+  "cpu": "Apple M4",
+  "methodology": "Each case uses an actual disposable Git repository and synthetic Claude hook events/transcript. Only the real UserPromptSubmit/PostToolUse JavaScript hooks run. Scope Guard is sampled once at the final prompt boundary in each case. Its documented git diff -- <recorded files> is then executed with standard Git context. Ledger uses zero-context hunks; compare path coverage across tools. Prompt-to-code provenance does not establish semantic authorization. No model, automatic scope verdict, token use comparison or whole-product speed ranking. The Git baseline combines changed paths since HEAD with non-ignored untracked paths. Pre-session edits are deliberate. Each repeated case uses a fresh repository and fresh CLI/hook processes with the OS file cache retained, timings are per distinct operation and exclude fixture setup.",
+  "repeats": 5,
+  "cases": {
+    "one-prompt": {
+      "changedFiles": [
+        "build.txt",
+        "notes/shell-note.txt",
+        "src/options.js",
+        "src/parser.js",
+        "test/parser.test.js"
+      ],
+      "ledgerFiles": [
+        "build.txt",
+        "notes/shell-note.txt",
+        "src/options.js",
+        "src/parser.js",
+        "test/parser.test.js"
+      ],
+      "ledgerHunks": [
+        "build.txt|OFF-BOOK",
+        "notes/shell-note.txt|OFF-BOOK",
+        "src/options.js|ATTRIBUTED",
+        "src/parser.js|ATTRIBUTED",
+        "src/parser.js|ATTRIBUTED",
+        "test/parser.test.js|ATTRIBUTED"
+      ],
+      "attributedPromptLinks": [
+        {
+          "file": "src/options.js",
+          "prompt": "p1"
+        },
+        {
+          "file": "src/parser.js",
+          "prompt": "p1"
+        },
+        {
+          "file": "src/parser.js",
+          "prompt": "p1"
+        },
+        {
+          "file": "test/parser.test.js",
+          "prompt": "p1"
+        }
+      ],
+      "ledgerPrompts": [
+        "p1"
+      ],
+      "scopeCaptured": [
+        "src/options.js",
+        "src/parser.js",
+        "test/parser.test.js"
+      ],
+      "scopePrompt": "Update parser prefix to v2. Expose its short-prefix option and add a regression test.",
+      "scopeDiffFiles": [
+        "src/parser.js"
+      ],
+      "scopeDiffHunks": 1,
+      "gitInventory": [
+        "build.txt",
+        "notes/prior.txt",
+        "notes/shell-note.txt",
+        "src/options.js",
+        "src/parser.js",
+        "test/parser.test.js"
+      ],
+      "timingMs": {
+        "ledgerBaselineMs": {
+          "median": 245.84,
+          "samples": [
+            200.34,
+            225.49,
+            245.84,
+            370.02,
+            639.63
+          ]
+        },
+        "ledgerUnjudgedAuditMs": {
+          "median": 262.12,
+          "samples": [
+            217.76,
+            211.54,
+            262.12,
+            446.59,
+            355.82
+          ]
+        },
+        "scopePromptCaptureMs": {
+          "median": 79.06,
+          "samples": [
+            79.06,
+            68.77,
+            71,
+            155.65,
+            343.42
+          ]
+        },
+        "scopePostEditMs": {
+          "median": 56.01,
+          "samples": [
+            53.1,
+            47.52,
+            50.54,
+            43.34,
+            52.67,
+            52.57,
+            56.47,
+            51.83,
+            56.01,
+            60.85,
+            69.87,
+            112.12,
+            146.82,
+            94.82,
+            118.03
+          ]
+        },
+        "scopeDocumentedDiffCommandMs": {
+          "median": 12.56,
+          "samples": [
+            12.4,
+            11.2,
+            12.56,
+            31.58,
+            33.18
+          ]
+        },
+        "gitCombinedInventoryMs": {
+          "median": 34.86,
+          "samples": [
+            26.33,
+            32.15,
+            34.86,
+            45.96,
+            62.28
+          ]
+        }
+      }
+    },
+    "two-prompts": {
+      "changedFiles": [
+        "build.txt",
+        "notes/shell-note.txt",
+        "src/options.js",
+        "src/parser.js",
+        "test/parser.test.js"
+      ],
+      "ledgerFiles": [
+        "build.txt",
+        "notes/shell-note.txt",
+        "src/options.js",
+        "src/parser.js",
+        "test/parser.test.js"
+      ],
+      "ledgerHunks": [
+        "build.txt|OFF-BOOK",
+        "notes/shell-note.txt|OFF-BOOK",
+        "src/options.js|ATTRIBUTED",
+        "src/parser.js|ATTRIBUTED",
+        "src/parser.js|ATTRIBUTED",
+        "test/parser.test.js|ATTRIBUTED"
+      ],
+      "attributedPromptLinks": [
+        {
+          "file": "src/options.js",
+          "prompt": "p2"
+        },
+        {
+          "file": "src/parser.js",
+          "prompt": "p1"
+        },
+        {
+          "file": "src/parser.js",
+          "prompt": "p1"
+        },
+        {
+          "file": "test/parser.test.js",
+          "prompt": "p2"
+        }
+      ],
+      "ledgerPrompts": [
+        "p1",
+        "p2"
+      ],
+      "scopeCaptured": [
+        "src/options.js",
+        "test/parser.test.js"
+      ],
+      "scopePrompt": "Continue with the short-prefix option and the regression test.",
+      "scopeDiffFiles": [],
+      "scopeDiffHunks": 0,
+      "gitInventory": [
+        "build.txt",
+        "notes/prior.txt",
+        "notes/shell-note.txt",
+        "src/options.js",
+        "src/parser.js",
+        "test/parser.test.js"
+      ],
+      "timingMs": {
+        "ledgerBaselineMs": {
+          "median": 224.34,
+          "samples": [
+            260.1,
+            226.21,
+            205.96,
+            224.34,
+            174.23
+          ]
+        },
+        "ledgerUnjudgedAuditMs": {
+          "median": 236.94,
+          "samples": [
+            236.94,
+            265.03,
+            226.64,
+            216.71,
+            308.61
+          ]
+        },
+        "scopePromptCaptureMs": {
+          "median": 69.99,
+          "samples": [
+            94.63,
+            77.25,
+            90.35,
+            66.94,
+            64.84,
+            63.31,
+            79.79,
+            73.03,
+            57.58,
+            62.96
+          ]
+        },
+        "scopePostEditMs": {
+          "median": 50.19,
+          "samples": [
+            70.26,
+            58.3,
+            54.98,
+            59.51,
+            44.52,
+            41.85,
+            45.86,
+            50.19,
+            41.73,
+            50.91,
+            58.25,
+            51.69,
+            44.33,
+            44.33,
+            43.91
+          ]
+        },
+        "scopeDocumentedDiffCommandMs": {
+          "median": 13.02,
+          "samples": [
+            13.02,
+            13.16,
+            12.04,
+            13.64,
+            12.21
+          ]
+        },
+        "gitCombinedInventoryMs": {
+          "median": 26.06,
+          "samples": [
+            27.84,
+            35.4,
+            24.22,
+            26.06,
+            23.93
+          ]
+        }
+      }
+    }
+  }
+}

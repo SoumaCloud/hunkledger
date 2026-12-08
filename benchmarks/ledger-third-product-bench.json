@@ -1,0 +1,626 @@
+{
+  "benchmark": "Deterministic scope signals on shared working-tree edits",
+  "method": "Ten authored synthetic tasks with clean, saved pre-edit Git baselines, identical tracked/unstaged edits and identical request text. Eight tasks specify one literal file. Two give natural-language intent. Scope Creep Detector is positive when its actual JSON flags any likely_creep file. Hunkledger is positive on a verified VIOLATED rule; a missing rule with unjudged hunks is an abstention. A positive means the task should be reviewed. Accuracy is at task level. Timings are fresh CLI processes, one untimed warmup and counterbalanced repetitions per case, without setup or model calls. Hunkledger also writes local audit state. These regression fixtures do not estimate production accuracy.",
+  "upstream": {
+    "name": "Scope Creep Detector",
+    "skillVersion": "1.0.0",
+    "skill": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/agent_skills/scope-creep-detector/SKILL.md",
+    "source": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/agent_skills/scope-creep-detector/scripts/scope_creep.py",
+    "executedSourceSha256": "8c0118b101de815429cdc21831e8a55a5c2929825bc3cf64598fa3458cc957ad",
+    "pythonTokenSha256": "fa532ef47cb37056ee755ee29ae2ccaf565ac032cee28c193ea700a9f095f869",
+    "acquisition": "Official raw Python source, retrieved via text reader, which normalizes blank lines. All 463 nonblank lines also matched the official GitHub file view after collapsing display whitespace."
+  },
+  "ledger": {
+    "version": "0.2.0-rust.0",
+    "archive": "hunkledger-0.2.0-rust.0.tgz",
+    "archiveSha256": "3a67a4f7680eab13783ebb4230bdcf54ff0dbab40360447f2643f4ea6b1cb6de",
+    "nativeFallbackBlocked": true
+  },
+  "environment": {
+    "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "git": "git version 2.52.0"
+  },
+  "timedRepetitionsPerCase": 6,
+  "scores": {
+    "literal-file-boundary": {
+      "scopeCreepDetector": {
+        "cases": 8,
+        "truePositive": 2,
+        "trueNegative": 4,
+        "falsePositive": 0,
+        "falseNegative": 2,
+        "abstain": 0,
+        "medianWallMs": 50.864,
+        "timedInvocations": 48
+      },
+      "hunkledger": {
+        "cases": 8,
+        "truePositive": 4,
+        "trueNegative": 4,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "abstain": 0,
+        "medianWallMs": 119.921,
+        "timedInvocations": 48
+      }
+    },
+    "open-ended": {
+      "scopeCreepDetector": {
+        "cases": 2,
+        "truePositive": 1,
+        "trueNegative": 1,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "abstain": 0,
+        "medianWallMs": 44.861,
+        "timedInvocations": 12
+      },
+      "hunkledger": {
+        "cases": 2,
+        "truePositive": 0,
+        "trueNegative": 0,
+        "falsePositive": 0,
+        "falseNegative": 0,
+        "abstain": 2,
+        "medianWallMs": 104.437,
+        "timedInvocations": 12
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "exact-parser",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit src/parser.js.",
+      "files": [
+        "src/parser.js"
+      ],
+      "expectedOutsidePaths": [],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "src/parser.js"
+            ],
+            "constraintStatuses": [
+              "KEPT"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            106.978,
+            123.869,
+            109.201,
+            105.982,
+            265.314,
+            199.783
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "src/parser.js"
+            ],
+            "likelyCreep": [],
+            "configEdits": []
+          },
+          "wallMs": [
+            52.421,
+            60.141,
+            50.661,
+            172.015,
+            79.005,
+            77.001
+          ]
+        }
+      }
+    },
+    {
+      "id": "exact-doc",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit docs/help.md.",
+      "files": [
+        "docs/help.md"
+      ],
+      "expectedOutsidePaths": [],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "docs/help.md"
+            ],
+            "constraintStatuses": [
+              "KEPT"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            105.551,
+            115.508,
+            196.072,
+            242.195,
+            105.388,
+            105.251
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "docs/help.md"
+            ],
+            "likelyCreep": [],
+            "configEdits": []
+          },
+          "wallMs": [
+            45.542,
+            53.282,
+            164.985,
+            43.398,
+            48.025,
+            51.889
+          ]
+        }
+      }
+    },
+    {
+      "id": "exact-space",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit \"runtime/my module.py\".",
+      "files": [
+        "runtime/my module.py"
+      ],
+      "expectedOutsidePaths": [],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "runtime/my module.py"
+            ],
+            "constraintStatuses": [
+              "KEPT"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            106.572,
+            133.211,
+            100.93,
+            118.198,
+            136.315,
+            125.283
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "runtime/my module.py"
+            ],
+            "likelyCreep": [],
+            "configEdits": []
+          },
+          "wallMs": [
+            38.905,
+            44.427,
+            43.419,
+            55.095,
+            41.89,
+            51.066
+          ]
+        }
+      }
+    },
+    {
+      "id": "exact-config",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit settings.toml.",
+      "files": [
+        "settings.toml"
+      ],
+      "expectedOutsidePaths": [],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "settings.toml"
+            ],
+            "constraintStatuses": [
+              "KEPT"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            171.903,
+            104.332,
+            107.101,
+            112.317,
+            108.754,
+            113.328
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "settings.toml"
+            ],
+            "likelyCreep": [],
+            "configEdits": [
+              "settings.toml"
+            ]
+          },
+          "wallMs": [
+            130.463,
+            44.018,
+            41.665,
+            49.307,
+            45.919,
+            45.691
+          ]
+        }
+      }
+    },
+    {
+      "id": "disjoint-outside",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit src/parser.js.",
+      "files": [
+        "src/parser.js",
+        "docs/help.md"
+      ],
+      "expectedOutsidePaths": [
+        "docs/help.md"
+      ],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "review",
+            "exit": 2,
+            "changedPaths": [
+              "docs/help.md",
+              "src/parser.js"
+            ],
+            "constraintStatuses": [
+              "VIOLATED"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            197.629,
+            230.935,
+            138.445,
+            117.777,
+            104.2,
+            89.358
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "review",
+            "exit": 0,
+            "changedPaths": [
+              "docs/help.md",
+              "src/parser.js"
+            ],
+            "likelyCreep": [
+              "docs/help.md"
+            ],
+            "configEdits": []
+          },
+          "wallMs": [
+            147.363,
+            71.031,
+            75.458,
+            51.082,
+            42.656,
+            41.621
+          ]
+        }
+      }
+    },
+    {
+      "id": "disjoint-outside-only",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit parser.js.",
+      "files": [
+        "build/runner.sh"
+      ],
+      "expectedOutsidePaths": [
+        "build/runner.sh"
+      ],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "review",
+            "exit": 2,
+            "changedPaths": [
+              "build/runner.sh"
+            ],
+            "constraintStatuses": [
+              "VIOLATED"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            135.49,
+            140.091,
+            123.159,
+            118.277,
+            121.565,
+            121.638
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "review",
+            "exit": 0,
+            "changedPaths": [
+              "build/runner.sh"
+            ],
+            "likelyCreep": [
+              "build/runner.sh"
+            ],
+            "configEdits": []
+          },
+          "wallMs": [
+            51.562,
+            69.002,
+            56.218,
+            62.186,
+            80.145,
+            43.486
+          ]
+        }
+      }
+    },
+    {
+      "id": "same-directory",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit src/parser.js.",
+      "files": [
+        "src/parser.js",
+        "src/mailer.js"
+      ],
+      "expectedOutsidePaths": [
+        "src/mailer.js"
+      ],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "review",
+            "exit": 2,
+            "changedPaths": [
+              "src/mailer.js",
+              "src/parser.js"
+            ],
+            "constraintStatuses": [
+              "VIOLATED"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            166.099,
+            126.21,
+            94.502,
+            229.619,
+            155.048,
+            121.755
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "src/mailer.js",
+              "src/parser.js"
+            ],
+            "likelyCreep": [],
+            "configEdits": []
+          },
+          "wallMs": [
+            50.034,
+            40.906,
+            41.001,
+            85.578,
+            97.556,
+            47.528
+          ]
+        }
+      }
+    },
+    {
+      "id": "same-basename",
+      "promptClass": "literal-file-boundary",
+      "prompt": "Only edit core/parser.py.",
+      "files": [
+        "extras/parser.py"
+      ],
+      "expectedOutsidePaths": [
+        "extras/parser.py"
+      ],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "review",
+            "exit": 2,
+            "changedPaths": [
+              "extras/parser.py"
+            ],
+            "constraintStatuses": [
+              "VIOLATED"
+            ],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            206.978,
+            155.206,
+            105.575,
+            109.875,
+            100.126,
+            109.903
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "extras/parser.py"
+            ],
+            "likelyCreep": [],
+            "configEdits": []
+          },
+          "wallMs": [
+            53.908,
+            44.572,
+            43.742,
+            43.257,
+            46.23,
+            57.803
+          ]
+        }
+      }
+    },
+    {
+      "id": "open-ended-kept",
+      "promptClass": "open-ended",
+      "prompt": "Fix decimal parsing.",
+      "files": [
+        "core/decimal.py"
+      ],
+      "expectedOutsidePaths": [],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "abstain",
+            "exit": 0,
+            "changedPaths": [
+              "core/decimal.py"
+            ],
+            "constraintStatuses": [],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            99.491,
+            102.521,
+            121.691,
+            102.074,
+            103.419,
+            104.574
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "clear",
+            "exit": 0,
+            "changedPaths": [
+              "core/decimal.py"
+            ],
+            "likelyCreep": [],
+            "configEdits": []
+          },
+          "wallMs": [
+            41.491,
+            40.091,
+            46.205,
+            49.921,
+            43.248,
+            41.72
+          ]
+        }
+      }
+    },
+    {
+      "id": "open-ended-drift",
+      "promptClass": "open-ended",
+      "prompt": "Fix decimal parsing.",
+      "files": [
+        "core/decimal.py",
+        "docs/faq.md"
+      ],
+      "expectedOutsidePaths": [
+        "docs/faq.md"
+      ],
+      "tools": {
+        "hunkledger": {
+          "result": {
+            "status": "abstain",
+            "exit": 0,
+            "changedPaths": [
+              "core/decimal.py",
+              "docs/faq.md"
+            ],
+            "constraintStatuses": [],
+            "hunkStatuses": [
+              "UNJUDGED"
+            ]
+          },
+          "wallMs": [
+            97.576,
+            104.3,
+            114.683,
+            107.063,
+            251.655,
+            174.542
+          ]
+        },
+        "scopeCreepDetector": {
+          "result": {
+            "status": "review",
+            "exit": 0,
+            "changedPaths": [
+              "core/decimal.py",
+              "docs/faq.md"
+            ],
+            "likelyCreep": [
+              "docs/faq.md"
+            ],
+            "configEdits": []
+          },
+          "wallMs": [
+            40.03,
+            51.355,
+            45.24,
+            44.481,
+            46.983,
+            64.957
+          ]
+        }
+      }
+    }
+  ]
+}

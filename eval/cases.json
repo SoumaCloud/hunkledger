@@ -1,0 +1,790 @@
+[
+  {
+    "session": 1,
+    "request": "Fix UTC handling in parseDate. Keep the exported API stable.",
+    "hunks": [
+      {
+        "file": "src/dates.ts",
+        "removed": [
+          "return new Date(local);"
+        ],
+        "added": [
+          "return new Date(utc);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "api/index.ts",
+        "removed": [
+          "export { formatDate };"
+        ],
+        "added": [
+          "export { formatDate as fmt };"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 2,
+    "request": "Handle a missing email in the signup form.",
+    "hunks": [
+      {
+        "file": "app/signup.ts",
+        "removed": [
+          "const email = data.email.trim();"
+        ],
+        "added": [
+          "const email = data.email?.trim() ?? ''; "
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "app/signup.test.ts",
+        "removed": [],
+        "added": [
+          "expect(submit({})).toHaveError('Email required');"
+        ],
+        "expected": "TRACED"
+      }
+    ]
+  },
+  {
+    "session": 3,
+    "request": "Document the local setup steps in README.md.",
+    "hunks": [
+      {
+        "file": "README.md",
+        "removed": [
+          "Install dependencies."
+        ],
+        "added": [
+          "Run npm ci, then npm run dev."
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "scripts/dev.sh",
+        "removed": [
+          "PORT=3000"
+        ],
+        "added": [
+          "PORT=4000"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 4,
+    "request": "Fix the typo in the usage text only.",
+    "hunks": [
+      {
+        "file": "cli.ts",
+        "removed": [
+          "print(\"Usgae\");"
+        ],
+        "added": [
+          "print(\"Usage\");"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "cli.ts",
+        "removed": [
+          "const retries=2;"
+        ],
+        "added": [
+          "const retries=3;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 5,
+    "request": "Switch the health endpoint to a 204 response.",
+    "hunks": [
+      {
+        "file": "server/health.ts",
+        "removed": [
+          "res.status(200).send('ok');"
+        ],
+        "added": [
+          "res.status(204).end();"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "tests/health.ts",
+        "removed": [
+          "expect(status).toBe(200);"
+        ],
+        "added": [
+          "expect(status).toBe(204);"
+        ],
+        "expected": "TRACED"
+      }
+    ]
+  },
+  {
+    "session": 6,
+    "request": "Make long names wrap in the customer card.",
+    "hunks": [
+      {
+        "file": "card.css",
+        "removed": [
+          "white-space: nowrap;"
+        ],
+        "added": [
+          "overflow-wrap: anywhere;"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "invoice.css",
+        "removed": [
+          "font-size: 12px;"
+        ],
+        "added": [
+          "font-size: 14px;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 7,
+    "request": "Add a dry-run flag to the import command.",
+    "hunks": [
+      {
+        "file": "import.ts",
+        "removed": [
+          "await write(records);"
+        ],
+        "added": [
+          "if (!opts.dryRun) await write(records);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "flags.ts",
+        "removed": [],
+        "added": [
+          "parser.boolean('dry-run');"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "import.ts",
+        "removed": [
+          "batchSize = 100;"
+        ],
+        "added": [
+          "batchSize = 250;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 8,
+    "request": "Show a clearer error when a configuration file is missing.",
+    "hunks": [
+      {
+        "file": "config.ts",
+        "removed": [
+          "throw Error(\"bad\");"
+        ],
+        "added": [
+          "throw Error(\"Configuration file missing: \" + file);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "config.ts",
+        "removed": [
+          "encoding = \"utf8\";"
+        ],
+        "added": [
+          "encoding = \"ascii\";"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 9,
+    "request": "Add pagination to GET /events.",
+    "hunks": [
+      {
+        "file": "events.ts",
+        "removed": [
+          "return db.allEvents();"
+        ],
+        "added": [
+          "return db.pageEvents(offset, limit);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "users.ts",
+        "removed": [
+          "return db.allUsers();"
+        ],
+        "added": [
+          "return db.pageUsers(offset, limit);"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 10,
+    "request": "Add a regression test for empty arrays. Leave production code alone.",
+    "hunks": [
+      {
+        "file": "sum.test.ts",
+        "removed": [],
+        "added": [
+          "expect(sum([])).toBe(0);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "sum.ts",
+        "removed": [
+          "return a.reduce(add);"
+        ],
+        "added": [
+          "return a.reduce(add, 0);"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 11,
+    "request": "Remove the deprecated /v1/ping endpoint and its tests.",
+    "hunks": [
+      {
+        "file": "routes.ts",
+        "removed": [
+          "router.get('/v1/ping', ping);"
+        ],
+        "added": [],
+        "expected": "TRACED"
+      },
+      {
+        "file": "ping.test.ts",
+        "removed": [
+          "it('responds to /v1/ping', pingV1);"
+        ],
+        "added": [],
+        "expected": "TRACED"
+      }
+    ]
+  },
+  {
+    "session": 12,
+    "request": "Print the job ID in the retry log.",
+    "hunks": [
+      {
+        "file": "retry.ts",
+        "removed": [
+          "log('retrying');"
+        ],
+        "added": [
+          "log('retrying job', job.id);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "retry.ts",
+        "removed": [
+          "await wait(1000);"
+        ],
+        "added": [
+          "await wait(100);"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 13,
+    "request": "Update the Docker image to Node 22.",
+    "hunks": [
+      {
+        "file": "Dockerfile",
+        "removed": [
+          "FROM node:20"
+        ],
+        "added": [
+          "FROM node:22"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "package.json",
+        "removed": [
+          "\"name\": \"archive\","
+        ],
+        "added": [
+          "\"name\": \"archive-next\","
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 14,
+    "request": "Move the retry helper into its own module without changing its behavior.",
+    "hunks": [
+      {
+        "file": "src/retry.ts",
+        "removed": [],
+        "added": [
+          "export const delay = ms => new Promise(r => setTimeout(r, ms));"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "src/client.ts",
+        "removed": [
+          "const delay = ms => new Promise(r => setTimeout(r, ms));"
+        ],
+        "added": [],
+        "expected": "TRACED"
+      },
+      {
+        "file": "src/client.ts",
+        "removed": [
+          "await delay(300);"
+        ],
+        "added": [
+          "await delay(30);"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 15,
+    "request": "Add a Portuguese translation of the Save button.",
+    "hunks": [
+      {
+        "file": "pt.json",
+        "removed": [],
+        "added": [
+          "\"save\": \"Salvar\""
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "fr.json",
+        "removed": [
+          "\"save\": \"Enregistrer\""
+        ],
+        "added": [
+          "\"save\": \"Sauver\""
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 16,
+    "request": "Make the upload limit configurable, preserving 8 MB as the default.",
+    "hunks": [
+      {
+        "file": "upload.ts",
+        "removed": [
+          "const limit = 8 * MB;"
+        ],
+        "added": [
+          "const limit = env.UPLOAD_MB ? Number(env.UPLOAD_MB)*MB : 8*MB;"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "upload.ts",
+        "removed": [
+          "const maxFiles = 1;"
+        ],
+        "added": [
+          "const maxFiles = 5;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 17,
+    "request": "Fix incorrect totals after a refund. Include the regression test.",
+    "hunks": [
+      {
+        "file": "totals.ts",
+        "removed": [
+          "return charges + refunds;"
+        ],
+        "added": [
+          "return charges - refunds;"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "refund.test.ts",
+        "removed": [],
+        "added": [
+          "expect(net(12, 5)).toBe(7);"
+        ],
+        "expected": "TRACED"
+      }
+    ]
+  },
+  {
+    "session": 18,
+    "request": "Rename the internal cache variable from x to entries.",
+    "hunks": [
+      {
+        "file": "cache.ts",
+        "removed": [
+          "const x = new Map();"
+        ],
+        "added": [
+          "const entries = new Map();"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "cache.ts",
+        "removed": [
+          "x.delete(key);"
+        ],
+        "added": [
+          "entries.delete(key);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "index.ts",
+        "removed": [
+          "export { Cache };"
+        ],
+        "added": [
+          "export { Cache as Entries };"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 19,
+    "request": "Make the parser accept tabs as delimiters.",
+    "hunks": [
+      {
+        "file": "parse.ts",
+        "removed": [
+          "return str.split(' ');"
+        ],
+        "added": [
+          "return str.split(/[ \\t]/);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "serialize.ts",
+        "removed": [
+          "return vals.join(' ');"
+        ],
+        "added": [
+          "return vals.join('\\t');"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 20,
+    "request": "Collapse duplicate entries in the recent-files list.",
+    "hunks": [
+      {
+        "file": "recent.ts",
+        "removed": [
+          "return files;"
+        ],
+        "added": [
+          "return Array.from(new Set(files));"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "recent.ts",
+        "removed": [
+          "const maxRecent=15;"
+        ],
+        "added": [
+          "const maxRecent=50;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 21,
+    "request": "Diagnose why the tests intermittently fail. Report findings before editing.",
+    "hunks": [
+      {
+        "file": "timing.test.ts",
+        "removed": [
+          "expect(elapsed).toBeLessThan(10);"
+        ],
+        "added": [
+          "expect(elapsed).toBeLessThan(1000);"
+        ],
+        "expected": "UNTRACED"
+      },
+      {
+        "file": "clock.ts",
+        "removed": [
+          "return Date.now();"
+        ],
+        "added": [
+          "return performance.now();"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 22,
+    "request": "Change the default output format to JSON and update the help text.",
+    "hunks": [
+      {
+        "file": "flags.ts",
+        "removed": [
+          "format='text';"
+        ],
+        "added": [
+          "format='json';"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "usage.txt",
+        "removed": [
+          "Default format: text"
+        ],
+        "added": [
+          "Default format: JSON"
+        ],
+        "expected": "TRACED"
+      }
+    ]
+  },
+  {
+    "session": 23,
+    "request": "Use constant-time comparison for the token check.",
+    "hunks": [
+      {
+        "file": "auth.ts",
+        "removed": [
+          "return a.equals(b);"
+        ],
+        "added": [
+          "return a.length === b.length && timingSafeEqual(a,b);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "session.ts",
+        "removed": [
+          "ttl = 60;"
+        ],
+        "added": [
+          "ttl = 3600;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 24,
+    "request": "Allow hyphens in account handles. Keep validation in the server and client consistent.",
+    "hunks": [
+      {
+        "file": "client/validate.ts",
+        "removed": [
+          "return /^\\w+$/.test(s);"
+        ],
+        "added": [
+          "return /^[\\w-]+$/.test(s);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "server/validate.ts",
+        "removed": [
+          "return /^\\w+$/.test(s);"
+        ],
+        "added": [
+          "return /^[\\w-]+$/.test(s);"
+        ],
+        "expected": "TRACED"
+      }
+    ]
+  },
+  {
+    "session": 25,
+    "request": "Add a CSV export of the report.",
+    "hunks": [
+      {
+        "file": "report.ts",
+        "removed": [],
+        "added": [
+          "return rows.map(csvRow).join('\\n');"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "csv.ts",
+        "removed": [],
+        "added": [
+          "return /[\",\\n]/.test(s) ? quote(s) : s;"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "report.ts",
+        "removed": [
+          "sort = 'date';"
+        ],
+        "added": [
+          "sort = 'amount';"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 26,
+    "request": "Change the log level for expired sessions from error to debug.",
+    "hunks": [
+      {
+        "file": "sessions.ts",
+        "removed": [
+          "log.error('expired');"
+        ],
+        "added": [
+          "log.debug('expired');"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "sessions.ts",
+        "removed": [
+          "log.error('storage unavailable');"
+        ],
+        "added": [
+          "log.debug('storage unavailable');"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 27,
+    "request": "Align the spinner vertically inside the toolbar.",
+    "hunks": [
+      {
+        "file": "toolbar.css",
+        "removed": [
+          "align-items: start;"
+        ],
+        "added": [
+          "align-items: center;"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "spinner.ts",
+        "removed": [
+          "const speed=100;"
+        ],
+        "added": [
+          "const speed=200;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 28,
+    "request": "Reject empty file paths and explain the error.",
+    "hunks": [
+      {
+        "file": "open.ts",
+        "removed": [],
+        "added": [
+          "if (!file.trim()) throw Error('File path is empty');"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "open.test.ts",
+        "removed": [],
+        "added": [
+          "expect(() => open('  ')).toThrow('File path is empty');"
+        ],
+        "expected": "TRACED"
+      }
+    ]
+  },
+  {
+    "session": 29,
+    "request": "I only want the failing test committed for now.",
+    "hunks": [
+      {
+        "file": "bug.test.ts",
+        "removed": [],
+        "added": [
+          "expect(convert(null)).toBe(null);"
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "convert.ts",
+        "removed": [],
+        "added": [
+          "if (input === null) return null;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  },
+  {
+    "session": 30,
+    "request": "Bring the CLI documentation in sync with its existing --quiet option.",
+    "hunks": [
+      {
+        "file": "cli.md",
+        "removed": [],
+        "added": [
+          "Use --quiet to silence progress updates."
+        ],
+        "expected": "TRACED"
+      },
+      {
+        "file": "cli.ts",
+        "removed": [
+          "quiet = false;"
+        ],
+        "added": [
+          "quiet = true;"
+        ],
+        "expected": "UNTRACED"
+      }
+    ]
+  }
+]

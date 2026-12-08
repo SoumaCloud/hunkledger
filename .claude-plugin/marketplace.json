@@ -1,0 +1,6 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "hunkledger",
+  "owner": { "name": "Ledger maintainers" },
+  "plugins": [{ "name": "ledger", "source": "./", "category": "productivity", "description": "Audit request-to-diff scope and split unrequested changes." }]
+}

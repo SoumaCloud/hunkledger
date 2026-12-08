@@ -1,0 +1,192 @@
+{
+  "measuredAtUtc": "2026-12-08T11:05:19.719484+00:00",
+  "repeatsPerRecoveryMethod": 3,
+  "ledgerVersion": "hunkledger 0.2.0-rust.0",
+  "archive": "hunkledger-0.2.0-rust.0.tgz",
+  "archiveSHA256": "3a67a4f7680eab13783ebb4230bdcf54ff0dbab40360447f2643f4ea6b1cb6de",
+  "gitVersion": "git version 2.52.0",
+  "host": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "method": "Fresh repositories, identical session-start dirty tracked and untracked files, alternate Git index snapshots, actual staged edit, deletion and untracked file. Gold is six (path, old start/count, new start/count) tuples. Both methods receive the same preselected hunk. Recovery timings exclude selection, preparation and verification. No model executed. Shell commands and API events are synthetic. Median elapsed wall clock; same host, warm filesystem cache.",
+  "scope": "Pickaxe searches committed history for changes in the count of the given exact text. Blame reports uncommitted lines and later the recovery commit. No prompt IDs are stored in this Git baseline.",
+  "recovery": "Hunkledger refuses the staged index. Both recovery measurements then start after unstaging the single file; the worktree bytes remain the same. The Git baseline uses a private index, git apply --cached, commit-tree, update-ref and reverse apply. This exercises successful recovery in disposable fixtures; the manual Git sequence has no transaction spanning the branch update and worktree change.",
+  "sourceDocs": [
+    "https://git-scm.com/docs/git-read-tree",
+    "https://git-scm.com/docs/git-write-tree",
+    "https://git-scm.com/docs/git-diff",
+    "https://git-scm.com/docs/git-blame",
+    "https://git-scm.com/docs/git-log",
+    "https://git-scm.com/docs/git-apply"
+  ],
+  "outcomeForBothRecoveryMethods": {
+    "headInventory": [
+      "build.txt",
+      "notes/existing.txt",
+      "notes/personal.txt",
+      "notes/shell.txt",
+      "src/options.js",
+      "src/parser.js",
+      "test/parser.test.js"
+    ],
+    "sessionFiles": [
+      "build.txt",
+      "notes/shell.txt",
+      "src/options.js",
+      "src/parser.js",
+      "test/parser.test.js"
+    ],
+    "zeroContextHunks": [
+      [
+        "build.txt",
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        "notes/shell.txt",
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        "src/options.js",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "src/parser.js",
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        "src/parser.js",
+        12,
+        1,
+        12,
+        1
+      ],
+      [
+        "test/parser.test.js",
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "ledgerLinks": [
+      [
+        "build.txt",
+        0,
+        null,
+        "OFF-BOOK"
+      ],
+      [
+        "notes/shell.txt",
+        1,
+        null,
+        "OFF-BOOK"
+      ],
+      [
+        "src/options.js",
+        1,
+        "p2",
+        "ATTRIBUTED"
+      ],
+      [
+        "src/parser.js",
+        1,
+        "p1",
+        "ATTRIBUTED"
+      ],
+      [
+        "src/parser.js",
+        12,
+        "p1",
+        "ATTRIBUTED"
+      ],
+      [
+        "test/parser.test.js",
+        1,
+        "p2",
+        "ATTRIBUTED"
+      ]
+    ],
+    "blameUncommittedChangedLines": [
+      1,
+      12
+    ],
+    "pickaxeMatchesBeforeCommit": 0,
+    "pickaxeMatchesOnRecoveryBranch": 1,
+    "branchBlameAttributedSelectedLineToRecoveryCommit": true,
+    "savedOnlySelectedChange": true,
+    "preservedHeadAndRealIndex": true,
+    "exactFullTreeRoundTrip": true
+  },
+  "timingMs": {
+    "ledgerStartMs": {
+      "median": 122.21,
+      "samples": [
+        322.2,
+        95.79,
+        104.47,
+        119.36,
+        125.06,
+        175.82
+      ]
+    },
+    "gitStartSnapshotMs": {
+      "median": 24.82,
+      "samples": [
+        26.74,
+        19.73,
+        22.91,
+        19.06,
+        29.38,
+        31.78
+      ]
+    },
+    "gitSnapshotAndDiffMs": {
+      "median": 39.11,
+      "samples": [
+        39.56,
+        38.65,
+        36.27,
+        36.6,
+        58.67,
+        41.99
+      ]
+    },
+    "ledgerAuditMs": {
+      "median": 109.06,
+      "samples": [
+        106.41,
+        153.09,
+        111.72,
+        91.67,
+        120.35,
+        91.14
+      ]
+    },
+    "gitSaveBranchAndReverseMs": {
+      "median": 48.95,
+      "samples": [
+        38.69,
+        48.95,
+        70.2
+      ]
+    },
+    "ledgerSplitMs": {
+      "median": 211.76,
+      "samples": [
+        211.76,
+        186.3,
+        270.53
+      ]
+    }
+  }
+}

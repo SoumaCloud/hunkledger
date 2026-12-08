@@ -1,0 +1,115 @@
+{
+  "task": "Restore one preselected hunk inside a text file while preserving a second edit and the clean index.",
+  "products": {
+    "hunkledger": "0.2.0",
+    "vimdiff": [
+      "VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Apr 18 2026 20:29:32)",
+      "macOS version - arm64",
+      "Included patches: 1-1752"
+    ],
+    "vimCommandReference": "https://vimhelp.org/diff.txt.html#%3Adiffget"
+  },
+  "environment": {
+    "os": "darwin",
+    "arch": "arm64",
+    "node": "v24.12.0",
+    "git": "git version 2.52.0"
+  },
+  "repeats": 7,
+  "results": [
+    {
+      "name": "replace a later edit",
+      "completedByteExact": {
+        "hunkledger": 7,
+        "vimdiff": 7
+      },
+      "processWallMedianMs": {
+        "hunkledger": 257.4,
+        "vimdiff": 69.36
+      },
+      "samplesMs": {
+        "hunkledger": [
+          194.3,
+          429.53,
+          266.37,
+          221.29,
+          263.84,
+          240.85,
+          257.4
+        ],
+        "vimdiff": [
+          251.21,
+          78.02,
+          69.36,
+          71.07,
+          67.76,
+          64.4,
+          57.99
+        ]
+      }
+    },
+    {
+      "name": "remove a later insertion",
+      "completedByteExact": {
+        "hunkledger": 7,
+        "vimdiff": 7
+      },
+      "processWallMedianMs": {
+        "hunkledger": 207.38,
+        "vimdiff": 69.68
+      },
+      "samplesMs": {
+        "hunkledger": [
+          207.38,
+          382.12,
+          331.95,
+          206.8,
+          215.29,
+          204.74,
+          184.68
+        ],
+        "vimdiff": [
+          92.76,
+          69.68,
+          82.35,
+          71.94,
+          66.7,
+          63.7,
+          66.47
+        ]
+      }
+    },
+    {
+      "name": "restore a CRLF replacement",
+      "completedByteExact": {
+        "hunkledger": 7,
+        "vimdiff": 7
+      },
+      "processWallMedianMs": {
+        "hunkledger": 230.77,
+        "vimdiff": 65.33
+      },
+      "samplesMs": {
+        "hunkledger": [
+          260.08,
+          221.85,
+          255.68,
+          208.5,
+          246.75,
+          230.77,
+          230.65
+        ],
+        "vimdiff": [
+          65.71,
+          61.63,
+          83.09,
+          65.23,
+          65.33,
+          70.24,
+          62.91
+        ]
+      }
+    }
+  ],
+  "methodology": "Fresh independent Git repositories, one file, 18 baseline lines. Both tools receive a known edit selection. Before timing, Ledger captures an audit and Vim receives an exact HEAD copy. Timing covers a fresh command process through success including file writing and Ledger stale-diff/index checks. Alternating order, warm OS cache. No timing of human review, rule checks, origin attribution, branch split, or earlier preparation. This compares the narrow text restoration operation with a general-purpose diff editor."
+}

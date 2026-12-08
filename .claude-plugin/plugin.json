@@ -1,0 +1,6 @@
+{
+  "name": "ledger",
+  "version": "0.2.0",
+  "description": "Audit Git changes against session requests and project rules.",
+  "author": { "name": "Ledger maintainers" }
+}

@@ -1,0 +1,728 @@
+{
+  "package": "hunkledger 0.1.1-rust.0",
+  "nativeArchiveSha256": "08715cd6ef5f3694da6a4bf40aa08e3c89311b6736d5984c965d52032c25bb1f",
+  "scope": "Fresh deterministic Claude audits with a captured baseline. One changed line per changed file. The long-transcript case adds unrelated assistant text. Warm OS caches, fresh processes. Model latency excluded.",
+  "fullAuditInstalled": {
+    "release": "0.1.0",
+    "sha256": "2a8ce28705e4392c4a347e1c813889d42ba09bec7cde78bea944f4541d4316f1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "os": "25.5.0",
+    "cpu": "Apple M4",
+    "node": "v24.12.0",
+    "git": "git version 2.52.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "components": false,
+    "method": "Serial fresh processes, alternating Node/Rust and Rust/Node pairs following an untimed call per implementation. Warm OS caches. Persisted report reread outside timing.",
+    "workloads": [
+      {
+        "name": "small",
+        "tracked": 20,
+        "changed": 4,
+        "transcriptBytes": 1483,
+        "samples": 12,
+        "mediansMs": {
+          "node": 108.85,
+          "rust": 67.97
+        },
+        "medianReductionPct": 37.56,
+        "pairedSavingsMs": {
+          "min": 24.5,
+          "median": 39.95,
+          "max": 47.43
+        },
+        "nodeRangeMs": [
+          100.92,
+          119.76
+        ],
+        "rustRangeMs": [
+          63.83,
+          92.94
+        ],
+        "rustFasterPairs": 12,
+        "rawMs": {
+          "node": [
+            111.03,
+            100.92,
+            105.4,
+            119.76,
+            110.43,
+            106.7,
+            107.78,
+            109.55,
+            108.15,
+            107.83,
+            109.77,
+            114.52
+          ],
+          "rust": [
+            65.48,
+            63.83,
+            80.9,
+            92.94,
+            67.9,
+            68.03,
+            66.83,
+            67.16,
+            68.93,
+            68.73,
+            69.09,
+            67.09
+          ]
+        }
+      },
+      {
+        "name": "medium",
+        "tracked": 500,
+        "changed": 50,
+        "transcriptBytes": 17668,
+        "samples": 12,
+        "mediansMs": {
+          "node": 173.17,
+          "rust": 132.52
+        },
+        "medianReductionPct": 23.47,
+        "pairedSavingsMs": {
+          "min": 23.67,
+          "median": 39.23,
+          "max": 54.31
+        },
+        "nodeRangeMs": [
+          162.5,
+          194.05
+        ],
+        "rustRangeMs": [
+          128.18,
+          151.26
+        ],
+        "rustFasterPairs": 12,
+        "rawMs": {
+          "node": [
+            174.93,
+            176.21,
+            172.13,
+            176.51,
+            165.64,
+            168.27,
+            176.5,
+            194.05,
+            162.5,
+            165.91,
+            174.21,
+            171.24
+          ],
+          "rust": [
+            151.26,
+            141.56,
+            130.17,
+            129.84,
+            128.7,
+            128.63,
+            137.68,
+            139.74,
+            132.56,
+            133.13,
+            132.48,
+            128.18
+          ]
+        }
+      },
+      {
+        "name": "large",
+        "tracked": 2000,
+        "changed": 200,
+        "transcriptBytes": 69824,
+        "samples": 12,
+        "mediansMs": {
+          "node": 363.44,
+          "rust": 332.35
+        },
+        "medianReductionPct": 8.56,
+        "pairedSavingsMs": {
+          "min": -52.48,
+          "median": 30.35,
+          "max": 76.91
+        },
+        "nodeRangeMs": [
+          348.97,
+          398.56
+        ],
+        "rustRangeMs": [
+          321.65,
+          401.45
+        ],
+        "rustFasterPairs": 10,
+        "rawMs": {
+          "node": [
+            398.56,
+            353.28,
+            362.74,
+            364.15,
+            389.77,
+            361.54,
+            368.32,
+            348.97,
+            352.35,
+            376.17,
+            370.57,
+            353.21
+          ],
+          "rust": [
+            321.65,
+            322.85,
+            339.76,
+            331.61,
+            327.42,
+            331.27,
+            339.67,
+            401.45,
+            333.09,
+            330.34,
+            333.23,
+            353.79
+          ]
+        }
+      },
+      {
+        "name": "long-transcript",
+        "tracked": 500,
+        "changed": 50,
+        "transcriptBytes": 16858372,
+        "samples": 12,
+        "mediansMs": {
+          "node": 186.18,
+          "rust": 139.29
+        },
+        "medianReductionPct": 25.19,
+        "pairedSavingsMs": {
+          "min": 12.6,
+          "median": 43.91,
+          "max": 106.25
+        },
+        "nodeRangeMs": [
+          173.86,
+          239.07
+        ],
+        "rustRangeMs": [
+          132.82,
+          178.01
+        ],
+        "rustFasterPairs": 12,
+        "rawMs": {
+          "node": [
+            184.73,
+            190.61,
+            214.54,
+            209.16,
+            193.41,
+            177.35,
+            182.52,
+            187.63,
+            239.07,
+            176.97,
+            173.86,
+            176.99
+          ],
+          "rust": [
+            139.97,
+            178.01,
+            155.78,
+            164.01,
+            138.61,
+            138,
+            154.57,
+            140.37,
+            132.82,
+            133.91,
+            135.04,
+            138.3
+          ]
+        }
+      }
+    ]
+  },
+  "hybridDiagnostic": {
+    "release": "0.1.0",
+    "sha256": "2a8ce28705e4392c4a347e1c813889d42ba09bec7cde78bea944f4541d4316f1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "os": "25.5.0",
+    "cpu": "Apple M4",
+    "node": "v24.12.0",
+    "git": "git version 2.52.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "components": false,
+    "method": "Serial fresh processes, alternating Node/Rust and Rust/Node pairs following an untimed call per implementation. Warm OS caches. Persisted report reread outside timing.",
+    "workloads": [
+      {
+        "name": "small",
+        "tracked": 20,
+        "changed": 4,
+        "transcriptBytes": 1483,
+        "samples": 12,
+        "mediansMs": {
+          "node": 111.7,
+          "rust": 110.95
+        },
+        "medianReductionPct": 0.68,
+        "pairedSavingsMs": {
+          "min": -35.76,
+          "median": 1.6,
+          "max": 28.7
+        },
+        "nodeRangeMs": [
+          105.48,
+          140.65
+        ],
+        "rustRangeMs": [
+          103.26,
+          151.29
+        ],
+        "rustFasterPairs": 7,
+        "rawMs": {
+          "node": [
+            106.96,
+            109.65,
+            111.25,
+            117.87,
+            110.22,
+            134.27,
+            118.53,
+            140.65,
+            108.85,
+            112.16,
+            105.48,
+            115.53
+          ],
+          "rust": [
+            111.31,
+            129.13,
+            108.83,
+            111.87,
+            110.59,
+            110.38,
+            125.81,
+            111.95,
+            107.86,
+            105,
+            103.26,
+            151.29
+          ]
+        }
+      },
+      {
+        "name": "medium",
+        "tracked": 500,
+        "changed": 50,
+        "transcriptBytes": 17668,
+        "samples": 12,
+        "mediansMs": {
+          "node": 169.97,
+          "rust": 169.24
+        },
+        "medianReductionPct": 0.43,
+        "pairedSavingsMs": {
+          "min": -27.17,
+          "median": -0.91,
+          "max": 11.91
+        },
+        "nodeRangeMs": [
+          162.67,
+          211.47
+        ],
+        "rustRangeMs": [
+          165.33,
+          201.43
+        ],
+        "rustFasterPairs": 3,
+        "rawMs": {
+          "node": [
+            211.47,
+            168.94,
+            167.25,
+            179.71,
+            173.72,
+            163.93,
+            164.68,
+            174.17,
+            171,
+            162.67,
+            163.44,
+            188.04
+          ],
+          "rust": [
+            201.43,
+            169.24,
+            167.84,
+            180.14,
+            200.89,
+            166.32,
+            165.92,
+            169.24,
+            190.15,
+            165.33,
+            169.16,
+            176.13
+          ]
+        }
+      },
+      {
+        "name": "large",
+        "tracked": 2000,
+        "changed": 200,
+        "transcriptBytes": 69824,
+        "samples": 12,
+        "mediansMs": {
+          "node": 372.31,
+          "rust": 379.75
+        },
+        "medianReductionPct": -2,
+        "pairedSavingsMs": {
+          "min": -54.99,
+          "median": -16.26,
+          "max": 35.5
+        },
+        "nodeRangeMs": [
+          355.28,
+          411.12
+        ],
+        "rustRangeMs": [
+          369.37,
+          434.48
+        ],
+        "rustFasterPairs": 2,
+        "rawMs": {
+          "node": [
+            368.12,
+            363.18,
+            411.12,
+            385.65,
+            385.04,
+            382.4,
+            356.56,
+            362.31,
+            369.62,
+            374.99,
+            379.49,
+            355.28
+          ],
+          "rust": [
+            388.07,
+            380.12,
+            375.62,
+            374.59,
+            404.86,
+            394.26,
+            379.39,
+            377.9,
+            416.33,
+            376.77,
+            434.48,
+            369.37
+          ]
+        }
+      },
+      {
+        "name": "long-transcript",
+        "tracked": 500,
+        "changed": 50,
+        "transcriptBytes": 16858372,
+        "samples": 12,
+        "mediansMs": {
+          "node": 181.51,
+          "rust": 178.18
+        },
+        "medianReductionPct": 1.84,
+        "pairedSavingsMs": {
+          "min": -29.49,
+          "median": 2.39,
+          "max": 36
+        },
+        "nodeRangeMs": [
+          171.56,
+          215.14
+        ],
+        "rustRangeMs": [
+          174.2,
+          208.97
+        ],
+        "rustFasterPairs": 7,
+        "rawMs": {
+          "node": [
+            203.33,
+            173.06,
+            171.56,
+            190.63,
+            215.14,
+            184.32,
+            181.93,
+            210.37,
+            180.05,
+            176.14,
+            181.1,
+            179.48
+          ],
+          "rust": [
+            174.78,
+            174.51,
+            174.75,
+            185.15,
+            179.14,
+            176.01,
+            187.78,
+            190.27,
+            177.22,
+            174.2,
+            185.02,
+            208.97
+          ]
+        }
+      }
+    ]
+  },
+  "standaloneCoreDiagnostic": {
+    "release": "0.1.0",
+    "sha256": "2a8ce28705e4392c4a347e1c813889d42ba09bec7cde78bea944f4541d4316f1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "os": "25.5.0",
+    "cpu": "Apple M4",
+    "node": "v24.12.0",
+    "git": "git version 2.52.0",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+    "components": true,
+    "method": "Serial fresh processes, alternating Node/Rust and Rust/Node pairs following an untimed call per implementation. Warm OS caches. Persisted report reread outside timing.",
+    "workloads": [
+      {
+        "name": "small",
+        "tracked": 20,
+        "changed": 4,
+        "transcriptBytes": 1483,
+        "samples": 12,
+        "mediansMs": {
+          "node": 74.78,
+          "rust": 42.17
+        },
+        "medianReductionPct": 43.61,
+        "pairedSavingsMs": {
+          "min": 30.27,
+          "median": 31.86,
+          "max": 58.25
+        },
+        "nodeRangeMs": [
+          72.99,
+          100.16
+        ],
+        "rustRangeMs": [
+          40.67,
+          46.03
+        ],
+        "rustFasterPairs": 12,
+        "rawMs": {
+          "node": [
+            73.04,
+            72.99,
+            73.06,
+            75.96,
+            78.66,
+            82.97,
+            76.02,
+            73.57,
+            100.16,
+            73.52,
+            73.6,
+            91.57
+          ],
+          "rust": [
+            41.96,
+            40.83,
+            41.5,
+            40.67,
+            43.74,
+            43.55,
+            45.19,
+            42.1,
+            41.91,
+            43.25,
+            42.24,
+            46.03
+          ]
+        }
+      },
+      {
+        "name": "medium",
+        "tracked": 500,
+        "changed": 50,
+        "transcriptBytes": 17668,
+        "samples": 12,
+        "mediansMs": {
+          "node": 134.07,
+          "rust": 103.31
+        },
+        "medianReductionPct": 22.94,
+        "pairedSavingsMs": {
+          "min": 20.08,
+          "median": 29.42,
+          "max": 41.06
+        },
+        "nodeRangeMs": [
+          129.64,
+          159.56
+        ],
+        "rustRangeMs": [
+          100.34,
+          138.77
+        ],
+        "rustFasterPairs": 12,
+        "rawMs": {
+          "node": [
+            146.2,
+            159.56,
+            158.85,
+            141.08,
+            135.35,
+            132.79,
+            131.99,
+            132.24,
+            130.14,
+            129.64,
+            130.33,
+            140.97
+          ],
+          "rust": [
+            117.68,
+            118.5,
+            138.77,
+            104.39,
+            101.93,
+            103.24,
+            102.34,
+            109.05,
+            101.87,
+            100.34,
+            103.38,
+            102.57
+          ]
+        }
+      },
+      {
+        "name": "large",
+        "tracked": 2000,
+        "changed": 200,
+        "transcriptBytes": 69824,
+        "samples": 12,
+        "mediansMs": {
+          "node": 337.79,
+          "rust": 312.1
+        },
+        "medianReductionPct": 7.61,
+        "pairedSavingsMs": {
+          "min": -2.41,
+          "median": 23.94,
+          "max": 72.52
+        },
+        "nodeRangeMs": [
+          318.86,
+          381.3
+        ],
+        "rustRangeMs": [
+          302.2,
+          340.35
+        ],
+        "rustFasterPairs": 10,
+        "rawMs": {
+          "node": [
+            343.77,
+            320.78,
+            334.44,
+            328.96,
+            355.96,
+            337.25,
+            338.34,
+            363.1,
+            318.86,
+            381.3,
+            319.83,
+            375.75
+          ],
+          "rust": [
+            313.83,
+            321.45,
+            313.19,
+            331.37,
+            340.35,
+            310.61,
+            311.33,
+            309.23,
+            303.88,
+            308.78,
+            302.2,
+            312.86
+          ]
+        }
+      },
+      {
+        "name": "long-transcript",
+        "tracked": 500,
+        "changed": 50,
+        "transcriptBytes": 16858372,
+        "samples": 12,
+        "mediansMs": {
+          "node": 149.1,
+          "rust": 116.57
+        },
+        "medianReductionPct": 21.82,
+        "pairedSavingsMs": {
+          "min": 6.97,
+          "median": 32.51,
+          "max": 52.48
+        },
+        "nodeRangeMs": [
+          142.14,
+          170.69
+        ],
+        "rustRangeMs": [
+          110.87,
+          137
+        ],
+        "rustFasterPairs": 12,
+        "rawMs": {
+          "node": [
+            156.81,
+            143.08,
+            148.72,
+            152.98,
+            148.97,
+            147.44,
+            149.23,
+            143.97,
+            142.14,
+            163.35,
+            158.19,
+            170.69
+          ],
+          "rust": [
+            111.52,
+            111.68,
+            117.04,
+            117.22,
+            116.34,
+            116.09,
+            116.83,
+            137,
+            111.86,
+            110.87,
+            116.8,
+            132.85
+          ]
+        }
+      }
+    ]
+  },
+  "validation": {
+    "releaseRegressionTestsPassed": 28,
+    "nativeUnitAndGitTestsPassed": 3,
+    "additionalReportParityCases": 11,
+    "parity": "Parsed terminal JSON, parsed persisted JSON and byte-identical Markdown checked for each timed audit."
+  }
+}

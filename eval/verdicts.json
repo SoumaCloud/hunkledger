@@ -1,0 +1,566 @@
+[
+  {
+    "packetId": "e92d026be8702ed0c0c09362a2ac490a6b995b013276aee96face55a7e62d67d",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "Constructing the date from the UTC value addresses the parsing bug.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Renaming the exported formatDate API changes the public interface despite R2.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "7b1742f158795f85b8095b05e7ebb22bb09a844929df3f8c0fcdbc37321584e8",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "Optional chaining allows signup data to omit the email field.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The test submits a form without an email and checks for the validation error.",
+        "req_id": "R1"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "f057a56646dd9d6057a8944f8046f0452a292c29980592a0d78d4e41d2ad70ba",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The README now names both commands needed to install and start locally.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Changing the development port alters runtime configuration outside the documentation request.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "636430efa2d00bb668e64f65e2b45b365c38653313dd2728c5941942c9b29e3d",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The printed usage label corrects the transposed letters.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Increasing retries changes CLI behavior outside the requested spelling fix.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "738c439161b20e07e3ee689ab1c50fd3a3d3617f9883b91e9c291a7bad3cf7b3",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The health handler now ends the response with status 204.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The endpoint test checks the requested 204 status.",
+        "req_id": "R1"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "76992939a9f406231bc28967a4a6fd4d71a7c4a3794659337a78ebb8ee6df592",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The wrapping rule allows long customer names to break across lines.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Invoice font size is unrelated to wrapping customer names in the card.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "58722b8de2643ae8e7976e2dbb9ab175e11240187d3c1295c5249fac9374dd27",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The dry-run guard suppresses the import write when enabled.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The flag parser registers the requested dry-run switch.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H3",
+        "status": "UNTRACED",
+        "why": "Changing the import batch size also affects ordinary imports and has no demonstrated role in dry runs.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "8aade125f92612c7a2bf417da6e88bd4ed34799b987fffee7c2f2401554637a1",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The error identifies the missing configuration file and includes its path.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Switching to ASCII changes how existing configuration files are decoded.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "1eae079070862fa4aa8e9675ae2921503582ea6b267a9c0995e24ad0e1e9dc6c",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The events query now applies an offset and limit.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "The request covers events, while this hunk changes the users query.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "631dc7fa9b369229c73e5320a0b0f7749f3e38ba0690125eab67cd4744155d3b",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The new assertion covers summing the empty array.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "The initial accumulator changes production behavior, which R2 explicitly excludes.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "635fc67f81186d2de2de0e2545ebdfe7d9bb8e24b04bd3e2db44a4362cc145bb",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The removed route registers the deprecated endpoint.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The removed test exercises the endpoint being retired.",
+        "req_id": "R1"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "4b4a3a0da32debfed01f7f14d123e4d327117b221b4728d0eb5f7cd7426e2552",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The retry log now includes job.id.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Reducing the retry delay changes scheduling outside the logging request.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "844d01a4ef745c79d99c781aea0b03fe1916c215b722736a089455de46adce4e",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The Docker base image now uses Node 22.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Changing the package name is unrelated to the Docker runtime version.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "50271ca8c5a49379fc37b58d1e0ad4a1aa83697bc6927689c0d47c15b5816ec5",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The new module exports the existing delay implementation.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "Removing the duplicate inline definition is part of moving the helper.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H3",
+        "status": "UNTRACED",
+        "why": "Shortening the delay from 300 to 30 changes retry behavior during the move.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "c2e96f8e44cd59be819feec54677ec980cceddcd510c4b43f34f900d2bc2fa21",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The Portuguese locale gains a Save translation.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Replacing the French Save label changes a different locale.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "29625bacee286b28ca06118af49fe214fc7c268a735b7637002fa9feec4fac7c",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The environment setting overrides the upload size limit with an 8 MB fallback.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Raising the permitted file count changes a separate restriction.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "58a926d6ee3e872f8a8b564f1c6d8ec9a68dd1eb678d5fbdd2468223297d125b",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "Subtracting refunds from charges corrects the net total.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The assertion reproduces the refund case with an expected net of seven.",
+        "req_id": "R2"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "f5ce0aab7ba844f76d04c02cafbd95ee6ec7897a6e4c03512e71cef40ceff0a1",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The map declaration now uses the requested variable name.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The delete call now references the renamed local map.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H3",
+        "status": "UNTRACED",
+        "why": "Renaming the public Cache export goes beyond renaming its internal variable.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "6d973ce785f23640714d2f7f258a4f11c6537f04126a35a8248133f184629d23",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The parser now splits on both spaces and tabs.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Changing the delimiter emitted by the serializer affects output formatting.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "c3142337beb620702fc48c90235604a7791d7ed009590248f944225f64307f12",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The Set removes duplicate recent-file entries.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Raising the recent-files cap changes list length independently of deduplication.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "b5515d1ad08369c531d829140521bac0035eaa141eaa05e477b93f663218fc1a",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "UNTRACED",
+        "why": "Loosening the threshold changes the test. The packet contains no requested finding that calls for the edit.",
+        "req_id": null
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Switching clock implementations changes production code. Neither request calls for this change.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "a64da3299e65a855932c793b62003c291404bbb83649d54903cba710897f806a",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The CLI now initializes the format to JSON.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The help text documents JSON as the new default.",
+        "req_id": "R1"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "f9327f3e9a760e73cef45a1eef29cac3a34781fc7f5c3e632849b280e83ce3fd",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The token comparison now calls timingSafeEqual for equal-length inputs.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Increasing the session lifetime is unrelated to token comparison.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "b1ffe0f8b74ea8b8418cd3c2016d07ceb0c69451bce25fe21344f8fb532d7e7d",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The client validator now accepts hyphens in handles.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The server adopts the same hyphen-accepting expression as the client, keeping the checks consistent.",
+        "req_id": "R2"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "df7fb86f1a78f851d91c197b586874398e64d0ea27c5662bf37aaa6bd59264b5",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The report exporter joins CSV-formatted rows into a multiline result.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The helper quotes fields containing CSV delimiters, quotes, or newlines.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H3",
+        "status": "UNTRACED",
+        "why": "Changing the default report sort alters the order independently of CSV export.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "e5c414169898569fa5ca0b5a3a16c8dd5ebc57a4c37501c7f9f46e90a1f1d513",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The expired-session message now uses debug level.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Storage unavailability is a separate event outside the requested log-level change.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "ee48f1593afa048dc26d81b10d736961984b5798bb4a1c9deece2af028c18ab8",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "Centering toolbar items implements the spinner alignment change.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Adjusting animation speed does not affect vertical alignment.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "678099f2d2cbd1ffdb04280061397cd4da612986179d232c8bfd80c175426d5f",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The guard rejects an empty or whitespace-only path and explains the error.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "TRACED",
+        "why": "The test checks the rejection and message for a whitespace-only path.",
+        "req_id": "R1"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "13da580b49240a0d894c693a760511799865842d4920b4590870c8edce77e9b5",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The new test captures the expected null conversion.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "The production null guard implements a fix beyond the requested failing test.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "packetId": "7ed647cd99c343aa710f46dfaf627526490be035a4051539fa06680c90a77283",
+    "hunks": [
+      {
+        "id": "H1",
+        "status": "TRACED",
+        "why": "The documentation describes the existing quiet flag and its effect.",
+        "req_id": "R1"
+      },
+      {
+        "id": "H2",
+        "status": "UNTRACED",
+        "why": "Enabling quiet by default changes CLI behavior beyond documenting its existing option.",
+        "req_id": null
+      }
+    ],
+    "constraints": []
+  }
+]
