@@ -6,15 +6,15 @@
     "skillVersion": "1.0.0",
     "skill": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/agent_skills/scope-creep-detector/SKILL.md",
     "source": "https://github.com/Shubhamsaboo/awesome-llm-apps/blob/main/agent_skills/scope-creep-detector/scripts/scope_creep.py",
-    "executedSourceSha256": "8c0118b101de815429cdc21831e8a55a5c2929825bc3cf64598fa3458cc957ad",
+    "executedSourceSha256": "d2b9c5f5931617b0065170b1e6a2780b1b0491e5942569acf73a2c6e2c6fb28b",
     "pythonTokenSha256": "fa532ef47cb37056ee755ee29ae2ccaf565ac032cee28c193ea700a9f095f869",
     "acquisition": "Official raw Python source, retrieved via text reader, which normalizes blank lines. All 463 nonblank lines also matched the official GitHub file view after collapsing display whitespace."
   },
   "ledger": {
-    "version": "0.2.0-rust.0",
-    "archive": "hunkledger-0.2.0-rust.0.tgz",
-    "archiveSha256": "3a67a4f7680eab13783ebb4230bdcf54ff0dbab40360447f2643f4ea6b1cb6de",
-    "nativeFallbackBlocked": true
+    "version": "0.2.0",
+    "archive": "hunkledger-0.2.0.tgz",
+    "archiveSha256": "8ebe9715ab70c0eef9eedb2c8e4ec7b93c3b64de74e549b9fcbf2f643d24871f",
+    "nativeFallbackBlocked": false
   },
   "environment": {
     "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
@@ -31,7 +31,7 @@
         "falsePositive": 0,
         "falseNegative": 2,
         "abstain": 0,
-        "medianWallMs": 50.864,
+        "medianWallMs": 33.731,
         "timedInvocations": 48
       },
       "hunkledger": {
@@ -41,7 +41,7 @@
         "falsePositive": 0,
         "falseNegative": 0,
         "abstain": 0,
-        "medianWallMs": 119.921,
+        "medianWallMs": 106.022,
         "timedInvocations": 48
       }
     },
@@ -53,7 +53,7 @@
         "falsePositive": 0,
         "falseNegative": 0,
         "abstain": 0,
-        "medianWallMs": 44.861,
+        "medianWallMs": 34.897,
         "timedInvocations": 12
       },
       "hunkledger": {
@@ -63,7 +63,7 @@
         "falsePositive": 0,
         "falseNegative": 0,
         "abstain": 2,
-        "medianWallMs": 104.437,
+        "medianWallMs": 108.4,
         "timedInvocations": 12
       }
     }
@@ -93,12 +93,12 @@
             ]
           },
           "wallMs": [
-            106.978,
-            123.869,
-            109.201,
-            105.982,
-            265.314,
-            199.783
+            98.169,
+            100.344,
+            97.822,
+            101.35,
+            100.583,
+            96.711
           ]
         },
         "scopeCreepDetector": {
@@ -112,12 +112,12 @@
             "configEdits": []
           },
           "wallMs": [
-            52.421,
-            60.141,
-            50.661,
-            172.015,
-            79.005,
-            77.001
+            31.597,
+            33.55,
+            33.188,
+            33.103,
+            32.335,
+            32.778
           ]
         }
       }
@@ -146,12 +146,12 @@
             ]
           },
           "wallMs": [
-            105.551,
-            115.508,
-            196.072,
-            242.195,
-            105.388,
-            105.251
+            98.638,
+            95.903,
+            97.441,
+            107.68,
+            101.832,
+            97.717
           ]
         },
         "scopeCreepDetector": {
@@ -165,12 +165,12 @@
             "configEdits": []
           },
           "wallMs": [
-            45.542,
-            53.282,
-            164.985,
-            43.398,
-            48.025,
-            51.889
+            32.167,
+            32.431,
+            33.134,
+            34.538,
+            32.557,
+            33.167
           ]
         }
       }
@@ -199,12 +199,12 @@
             ]
           },
           "wallMs": [
-            106.572,
-            133.211,
-            100.93,
-            118.198,
-            136.315,
-            125.283
+            101.398,
+            96.504,
+            100.072,
+            108.161,
+            106.782,
+            113.067
           ]
         },
         "scopeCreepDetector": {
@@ -218,12 +218,12 @@
             "configEdits": []
           },
           "wallMs": [
-            38.905,
-            44.427,
-            43.419,
-            55.095,
-            41.89,
-            51.066
+            32.678,
+            33.271,
+            33.026,
+            33.165,
+            32.983,
+            35.612
           ]
         }
       }
@@ -252,12 +252,12 @@
             ]
           },
           "wallMs": [
-            171.903,
-            104.332,
-            107.101,
-            112.317,
-            108.754,
-            113.328
+            98.793,
+            102.913,
+            108.404,
+            97.806,
+            106.85,
+            104.6
           ]
         },
         "scopeCreepDetector": {
@@ -273,12 +273,12 @@
             ]
           },
           "wallMs": [
-            130.463,
-            44.018,
-            41.665,
-            49.307,
-            45.919,
-            45.691
+            33.162,
+            33.536,
+            33.582,
+            33.899,
+            33.677,
+            32.863
           ]
         }
       }
@@ -311,12 +311,12 @@
             ]
           },
           "wallMs": [
-            197.629,
-            230.935,
-            138.445,
-            117.777,
-            104.2,
-            89.358
+            109.451,
+            113.684,
+            103.494,
+            108.713,
+            110.964,
+            111.626
           ]
         },
         "scopeCreepDetector": {
@@ -333,12 +333,12 @@
             "configEdits": []
           },
           "wallMs": [
-            147.363,
-            71.031,
-            75.458,
-            51.082,
-            42.656,
-            41.621
+            35.594,
+            35.458,
+            34.74,
+            36.271,
+            33.572,
+            33.629
           ]
         }
       }
@@ -369,12 +369,12 @@
             ]
           },
           "wallMs": [
-            135.49,
-            140.091,
-            123.159,
-            118.277,
-            121.565,
-            121.638
+            101.596,
+            105.261,
+            102.665,
+            104.448,
+            101.956,
+            143.506
           ]
         },
         "scopeCreepDetector": {
@@ -390,12 +390,12 @@
             "configEdits": []
           },
           "wallMs": [
-            51.562,
-            69.002,
-            56.218,
-            62.186,
-            80.145,
-            43.486
+            33.882,
+            33.786,
+            33.548,
+            34.064,
+            33.903,
+            34.109
           ]
         }
       }
@@ -428,12 +428,12 @@
             ]
           },
           "wallMs": [
-            166.099,
-            126.21,
-            94.502,
-            229.619,
-            155.048,
-            121.755
+            197.472,
+            245.326,
+            128.894,
+            125.69,
+            133.706,
+            148.549
           ]
         },
         "scopeCreepDetector": {
@@ -448,12 +448,12 @@
             "configEdits": []
           },
           "wallMs": [
-            50.034,
-            40.906,
-            41.001,
-            85.578,
-            97.556,
-            47.528
+            57.08,
+            74.746,
+            37.182,
+            42.035,
+            39.711,
+            39.098
           ]
         }
       }
@@ -484,12 +484,12 @@
             ]
           },
           "wallMs": [
-            206.978,
-            155.206,
-            105.575,
-            109.875,
-            100.126,
-            109.903
+            114.204,
+            135.906,
+            121.904,
+            136.88,
+            117.793,
+            110.609
           ]
         },
         "scopeCreepDetector": {
@@ -503,12 +503,12 @@
             "configEdits": []
           },
           "wallMs": [
-            53.908,
-            44.572,
-            43.742,
-            43.257,
-            46.23,
-            57.803
+            37.893,
+            49.886,
+            39.745,
+            41.528,
+            39.419,
+            37.442
           ]
         }
       }
@@ -535,12 +535,12 @@
             ]
           },
           "wallMs": [
-            99.491,
-            102.521,
-            121.691,
-            102.074,
-            103.419,
-            104.574
+            122.856,
+            115.528,
+            129.509,
+            107.257,
+            103.559,
+            104.659
           ]
         },
         "scopeCreepDetector": {
@@ -554,12 +554,12 @@
             "configEdits": []
           },
           "wallMs": [
-            41.491,
-            40.091,
-            46.205,
-            49.921,
-            43.248,
-            41.72
+            38.081,
+            39.917,
+            35.1,
+            35.477,
+            34.666,
+            35.347
           ]
         }
       }
@@ -590,12 +590,12 @@
             ]
           },
           "wallMs": [
-            97.576,
-            104.3,
-            114.683,
-            107.063,
-            251.655,
-            174.542
+            111.413,
+            109.544,
+            103.319,
+            103.959,
+            102.394,
+            115.602
           ]
         },
         "scopeCreepDetector": {
@@ -612,12 +612,12 @@
             "configEdits": []
           },
           "wallMs": [
-            40.03,
-            51.355,
-            45.24,
-            44.481,
-            46.983,
-            64.957
+            34.693,
+            34.596,
+            33.761,
+            34.095,
+            33.959,
+            39.684
           ]
         }
       }
