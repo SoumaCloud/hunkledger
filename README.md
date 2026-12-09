@@ -142,7 +142,7 @@ The [release archives](dist/) include portable Node and Apple Silicon builds. Th
 
 ## Development
 
-The source is strict TypeScript (`src/**/*.mts`). `npm ci && npm run build` compiles it to the `.mjs` files next to each source, which are committed so the plugin and GitHub Action need no build step. `npm run check:release` checks that the committed JavaScript matches the TypeScript, then runs the tests, the eval and the package check.
+The source is strict TypeScript (`src/**/*.mts`). `npm ci && npm run compile` compiles it to the `.mjs` files next to each source, which are committed so the plugin and GitHub Action need no build step. (The script is not named `build`: npm would then rebuild the package on every GitHub install.) `npm run check:release` checks that the committed JavaScript matches the TypeScript, then runs the tests, the eval and the package check.
 
 ## License
 

@@ -1,4 +1,4 @@
-# Compiled from the .mts sources by `npm run build`; committed so the plugin and Action run without a build.
+# Compiled from the .mts sources by `npm run compile`; committed so the plugin and Action run without a build.
 src/**/*.mjs linguist-generated=true
 bin/*.mjs linguist-generated=true
 hooks/*.mjs linguist-generated=true

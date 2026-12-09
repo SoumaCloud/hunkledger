@@ -34,8 +34,8 @@
     "eval/"
   ],
   "scripts": {
-    "build": "tsc && chmod +x bin/ledger.mjs",
-    "check:build": "npm run build && git diff --exit-code -- '*.mjs'",
+    "compile": "tsc && chmod +x bin/ledger.mjs",
+    "check:build": "npm run compile && git diff --exit-code -- '*.mjs'",
     "test": "node --test",
     "eval": "node eval/score.mjs",
     "demo": "node demo/run.mjs",
