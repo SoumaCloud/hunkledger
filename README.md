@@ -10,23 +10,23 @@ Replay the example with `node demo/run.mjs`. It creates a temporary repository, 
 
 ## Install
 
-Use Node.js 20 or later, npm and Git. From the directory containing the supplied release archive:
+Use Node.js 20 or later, npm and Git.
 
 ```sh
-npm install --global ./hunkledger-0.2.0.tgz
+npm install --global github:SoumaCloud/hunkledger
 hunkledger --version
 ```
 
 The package installs `hunkledger` and `ledger` as aliases for the same CLI. If you already use the accounting program named `ledger`, install with a separate npm prefix and invoke its `bin/hunkledger` directly.
 
-**Claude Code plugin.** Register the installed package as a local marketplace, then enable the plugin:
+**Claude Code plugin.**
 
 ```sh
-claude plugin marketplace add "$(npm root -g)/hunkledger"
+claude plugin marketplace add SoumaCloud/hunkledger
 claude plugin install ledger@hunkledger
 ```
 
-Start Claude Code in your project and invoke `/ledger:ledger`. Its hooks capture the baseline at session start, record prompts and produce an audit at Stop. For a source checkout, pass its absolute directory to `claude plugin marketplace add` instead.
+Start Claude Code in your project and invoke `/ledger:ledger`. Its hooks capture the baseline at session start, record prompts and produce an audit at Stop. For a source checkout, pass its absolute directory to `claude plugin marketplace add` instead. An offline release archive is attached to each GitHub release.
 
 **Portable skill.** With the CLI on your PATH, run the following from the project in which you want the Codex skill:
 
@@ -139,3 +139,7 @@ For a skills-only install, remove the project skill with `npx skills remove ledg
 ## Repository files
 
 The [release archives](dist/) include portable Node and Apple Silicon builds. The [benchmark report](benchmarks/README.md) links to the measurements and replay scripts. The native audit implementation and its locked Rust dependencies are listed in [the Cargo manifest](native/Cargo.toml) and [lockfile](native/Cargo.lock).
+
+## License
+
+MIT

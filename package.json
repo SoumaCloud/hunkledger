@@ -2,7 +2,7 @@
   "name": "hunkledger",
   "version": "0.2.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Audit Git hunks against coding-agent requests and preserve unrequested changes on a local branch.",
   "keywords": ["claude-code", "codex", "git", "code-review", "agent-skills"],
   "type": "module",
