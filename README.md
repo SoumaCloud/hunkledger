@@ -140,6 +140,10 @@ For a skills-only install, remove the project skill with `npx skills remove ledg
 
 The [release archives](dist/) include portable Node and Apple Silicon builds. The [benchmark report](benchmarks/README.md) links to the measurements and replay scripts. The native audit implementation and its locked Rust dependencies are listed in [the Cargo manifest](native/Cargo.toml) and [lockfile](native/Cargo.lock).
 
+## Development
+
+The source is strict TypeScript (`src/**/*.mts`). `npm ci && npm run build` compiles it to the `.mjs` files next to each source, which are committed so the plugin and GitHub Action need no build step. `npm run check:release` checks that the committed JavaScript matches the TypeScript, then runs the tests, the eval and the package check.
+
 ## License
 
 MIT

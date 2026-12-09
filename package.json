@@ -4,19 +4,46 @@
   "private": true,
   "license": "MIT",
   "description": "Audit Git hunks against coding-agent requests and preserve unrequested changes on a local branch.",
-  "keywords": ["claude-code", "codex", "git", "code-review", "agent-skills"],
+  "keywords": [
+    "claude-code",
+    "codex",
+    "git",
+    "code-review",
+    "agent-skills"
+  ],
   "type": "module",
-  "engines": { "node": ">=20" },
-  "bin": { "ledger": "./bin/ledger.mjs", "hunkledger": "./bin/ledger.mjs" },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ledger": "./bin/ledger.mjs",
+    "hunkledger": "./bin/ledger.mjs"
+  },
   "files": [
-    ".claude-plugin/", "agents/", "bin/", "hooks/", "skills/", "src/",
-    "action.yml", "demo/ledger.gif", "demo/ledger.tape", "demo/run.mjs", "support/fixture.mjs", "eval/"
+    ".claude-plugin/",
+    "agents/",
+    "bin/",
+    "hooks/",
+    "skills/",
+    "src/",
+    "action.yml",
+    "demo/ledger.gif",
+    "demo/ledger.tape",
+    "demo/run.mjs",
+    "support/fixture.mjs",
+    "eval/"
   ],
   "scripts": {
+    "build": "tsc && chmod +x bin/ledger.mjs",
+    "check:build": "npm run build && git diff --exit-code -- '*.mjs'",
     "test": "node --test",
     "eval": "node eval/score.mjs",
     "demo": "node demo/run.mjs",
     "check:package": "node scripts/check-package.mjs",
-    "check:release": "npm test && npm run eval && npm run check:package"
+    "check:release": "npm run check:build && npm test && npm run eval && npm run check:package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^7.0.2"
   }
 }

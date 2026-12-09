@@ -119,6 +119,8 @@ This mirrors hunkproof's `stats`. Viral research found a number at the top of th
 
 Node ≥ 20, **zero runtime dependencies**. This gives the `npx` install path; Claude Code and Codex users already have Node.
 
+Sources under `bin/`, `hooks/` and `src/` are TypeScript (`*.mts`, strict). `npm run build` emits the `*.mjs` shown below next to them; those are committed so the plugin and the Action run without a build step.
+
 ```
 ledger/
   .claude-plugin/plugin.json        # Claude Code plugin manifest
